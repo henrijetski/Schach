@@ -22,7 +22,7 @@
 html,body{margin:0;padding:0}
 html{background:#1b45a6;min-height:100%}
 body{background:#2456c7;background-image:linear-gradient(#2b62d6,#1b45a6);min-height:100%;color:#fff;font-family:Fredoka,"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-text-size-adjust:100%;overflow-x:hidden}
-button{-webkit-appearance:none;appearance:none;border:0;border-radius:14px;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;min-height:50px;padding:12px 18px;margin:0 8px 12px 0;cursor:pointer;color:#1b2a52;background:#ffd84d;box-shadow:0 5px 0 #c99f17;touch-action:manipulation}
+button{-webkit-appearance:none;appearance:none;border:0;border-radius:14px;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;min-height:50px;padding:12px 15px;margin:0 8px 12px 0;vertical-align:top;cursor:pointer;color:#1b2a52;background:#ffd84d;box-shadow:0 5px 0 #c99f17;touch-action:manipulation}
 button:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 #c99f17}
 button.sec{background:#fff;box-shadow:0 5px 0 #b3c2e8}
 button.sec:active{box-shadow:0 2px 0 #b3c2e8}
@@ -80,6 +80,9 @@ button[disabled]{opacity:.45}
   .bot svg{display:block;width:100%;height:100%}
   #modeL .bot,.caps .bot{width:26px;height:26px;vertical-align:-8px;margin-right:4px}
   .st{color:#ffd84d;font-size:18px;letter-spacing:2px}
+  button.ico{width:52px;padding:0;margin-right:0}
+  button.ico svg{width:26px;height:26px;display:block;margin:0 auto}
+  button.ico.off{opacity:.75}
   #tip{font-size:17px;line-height:1.45;margin:14px 2px 16px;min-height:50px;color:#eef3ff}
   #modeL{font-size:15px;color:#c9d7ff;margin:4px 2px 0}
   .caps{margin-top:14px;font-size:14px;color:#c9d7ff}
@@ -92,7 +95,7 @@ button[disabled]{opacity:.45}
   <div id="side">
     <div id="stat"><span id="dot" class="dot w"></span><span id="statT">Du bist dran.</span></div>
     <div id="tip"></div>
-    <div><button id="bUndo" class="sec">Zug zurück</button><button id="bNew">Neues Spiel</button></div>
+    <div><button id="bUndo" class="sec">Zug zurück</button><button id="bNew">Neues Spiel</button><button id="bSnd" class="sec ico" aria-label="Ton ausschalten"></button></div>
     <div id="modeL"></div>
     <div class="caps">
       <div class="half"><div class="lab" id="lA"></div><div class="row" id="cA"></div></div>
@@ -131,6 +134,18 @@ button[disabled]{opacity:.45}
   <h2>Gegen wen spielst du?</h2>
   <div class="tiles" id="tiles"></div>
   <button id="mClose" class="sec"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z" fill="#1b2a52"/></svg>Weiterspielen</button>
+</div></div>
+
+<style>
+#pTiles .tile{width:21%;margin:0 2% 16px;padding:10px 2px 10px}
+#pTiles .pic{height:80px;line-height:80px;font-size:60px}
+#pTiles .tl{font-size:17px}
+@media (max-width:420px){#pTiles .tile{width:46%}}
+</style>
+<div class="ov" id="promo"><div class="card menu">
+  <h2>Was soll der Bauer werden?</h2>
+  <div class="tiles" id="pTiles"></div>
+  <button id="pCancel" class="sec">Abbrechen</button>
 </div></div>
 
 <div class="ov" id="end"><div class="card">
@@ -484,6 +499,10 @@ var HOW = {
 var DEIN = { p: 'deinen Bauern', n: 'deinen Springer', b: 'deinen Läufer', r: 'deinen Turm', q: 'deine Dame' };
 var EIN = { p: 'einen Bauern', n: 'einen Springer', b: 'einen Läufer', r: 'einen Turm', q: 'die Dame' };
 var LVL = ['', 'Leicht', 'Mittel', 'Schwer'];
+var ZU = { q: 'zur Dame', r: 'zum Turm', b: 'zum Läufer', n: 'zum Springer' };
+var PNAME = { q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer' };
+
+function withPromo(m, pr) { return { f: m.f, to: m.to, p: m.p, x: m.x, fl: m.fl, pr: pr }; }
 var KEY = 'kinderschach-v1';
 
 var G = { s: null, hist: [], mv: [], keys: [], mode: 'cpu', lvl: 1, over: '', sel: -1, legal: [], think: 0, msg: '' };
@@ -514,6 +533,90 @@ function robot(mood) {
     '<rect x="14" y="21" width="72" height="62" rx="16" fill="#9cbcff" stroke="#1b2a52" stroke-width="4"/>' +
     '<rect x="23" y="30" width="54" height="42" rx="11" fill="#1b2a52"/>' + face + '</svg>';
 }
+/* ---------- Geräusche (Web Audio, ohne Dateien) ---------- */
+var AC = window.AudioContext || window.webkitAudioContext, actx = null, mg = null, noiseBuf = null, sndOn = true;
+try { sndOn = window.localStorage.getItem('kinderschach-ton') !== 'aus'; } catch (e) {}
+
+function startNode(n, t) { if (n.start) n.start(t); else if (n.noteOn) n.noteOn(t); }
+function stopNode(n, t) { if (n.stop) n.stop(t); else if (n.noteOff) n.noteOff(t); }
+
+function audioUnlock() {
+  if (!AC) return;
+  try {
+    if (!actx) {
+      actx = new AC();
+      mg = actx.createGain(); mg.gain.value = 0.8; mg.connect(actx.destination);
+      var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination); startNode(s, 0);
+    }
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+  } catch (e) {}
+}
+
+function env(t0, dur, vol) {
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  g.connect(mg);
+  return g;
+}
+function tone(f1, f2, t0, dur, type, vol) {
+  var o = actx.createOscillator();
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t0);
+  if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  o.connect(env(t0, dur, vol));
+  startNode(o, t0); stopNode(o, t0 + dur + 0.03);
+}
+function noise(t0, dur, vol, freq, q) {
+  var i, d, s, f;
+  if (!noiseBuf) {
+    noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.3), actx.sampleRate);
+    d = noiseBuf.getChannelData(0);
+    for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  s = actx.createBufferSource(); s.buffer = noiseBuf;
+  f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  s.connect(f); f.connect(env(t0, dur, vol));
+  startNode(s, t0); stopNode(s, t0 + dur + 0.03);
+}
+
+/* move: Holz-Klack, cap: Klack mit Plopp, win: kleine Jubel-Melodie */
+function play(kind) {
+  if (!sndOn || !AC) return;
+  try {
+    if (!actx) audioUnlock();
+    if (!actx) return;
+    var t = actx.currentTime + 0.01, i, n = [523.25, 659.25, 783.99, 1046.5];
+    if (kind === 'move') {
+      noise(t, 0.05, 0.6, 1700, 2.5);
+      tone(240, 110, t, 0.09, 'sine', 0.5);
+    } else if (kind === 'cap') {
+      noise(t, 0.05, 0.7, 2400, 2);
+      tone(560, 150, t, 0.16, 'triangle', 0.45);
+      noise(t + 0.09, 0.05, 0.5, 1300, 2.5);
+      tone(210, 95, t + 0.09, 0.12, 'sine', 0.45);
+    } else if (kind === 'win') {
+      for (i = 0; i < 4; i++) {
+        tone(n[i], n[i], t + i * 0.13, i === 3 ? 0.8 : 0.22, 'triangle', 0.35);
+        tone(n[i] * 2, n[i] * 2, t + i * 0.13, i === 3 ? 0.5 : 0.15, 'sine', 0.07);
+      }
+      tone(783.99, 783.99, t + 0.39, 0.9, 'triangle', 0.18);
+      tone(659.25, 659.25, t + 0.39, 0.9, 'triangle', 0.15);
+    }
+  } catch (e) {}
+}
+
+var ICON_ON = '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#1b2a52"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="#1b2a52" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+var ICON_OFF = '<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#1b2a52"/><path d="M16 9l6 6M22 9l-6 6" stroke="#e23b26" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function renderSnd() {
+  var b = document.getElementById('bSnd');
+  b.innerHTML = sndOn ? ICON_ON : ICON_OFF;
+  b.className = 'sec ico' + (sndOn ? '' : ' off');
+  b.setAttribute('aria-label', sndOn ? 'Ton ausschalten' : 'Ton einschalten');
+}
+
 function stars(n) { var s = '', i; for (i = 0; i < n; i++) s += '★'; return s; }
 
 function buildTiles() {
@@ -653,13 +756,13 @@ function moveMessage(m, byCpu) {
     if (G.mode === 'cpu') parts.push(byCpu ? 'Oh! Der Roboter hat ' + DEIN[t] + ' geschlagen.' : 'Toll! Du hast ' + EIN[t] + ' geschlagen.');
     else parts.push((isW(m.p) ? 'Weiß' : 'Schwarz') + ' hat ' + EIN[t] + ' geschlagen.');
   }
-  if (m.pr) parts.push(byCpu ? 'Ein Bauer vom Roboter ist jetzt eine Dame.' : 'Der Bauer ist ganz hinten angekommen und wird zur Dame!');
+  if (m.pr) parts.push(byCpu ? 'Ein Bauer vom Roboter ist jetzt eine Dame.' : 'Der Bauer ist ganz hinten angekommen und wird ' + ZU[m.pr.toLowerCase()] + '!');
   return parts.join(' ');
 }
 
 function save() {
   var mv = [], i;
-  for (i = 0; i < G.mv.length; i++) mv.push([G.mv[i].f, G.mv[i].to]);
+  for (i = 0; i < G.mv.length; i++) mv.push([G.mv[i].f, G.mv[i].to, G.mv[i].pr || '']);
   try { window.localStorage.setItem(KEY, JSON.stringify({ mode: G.mode, lvl: G.lvl, mv: mv })); } catch (e) {}
 }
 
@@ -674,6 +777,7 @@ function load() {
     ms = legal(G.s, false, false); ok = null;
     for (j = 0; j < ms.length; j++) if (ms[j].f === d.mv[i][0] && ms[j].to === d.mv[i][1]) { ok = ms[j]; break; }
     if (!ok) break;
+    if (ok.pr && d.mv[i][2] && /^[qrbnQRBN]$/.test(d.mv[i][2])) ok = withPromo(ok, d.mv[i][2]);
     applyMove(ok);
   }
   G.legal = legal(G.s, false, false);
@@ -704,8 +808,9 @@ function doMove(m, byCpu) {
   checkEnd();
   G.msg = moveMessage(m, byCpu);
   render(true);
+  play(m.x ? 'cap' : 'move');
   save();
-  if (G.over) { var id = G.think; setTimeout(function () { if (id === G.think && G.over) showEnd(); }, 700); }
+  if (G.over) { var id = G.think; setTimeout(function () { if (id === G.think && G.over) showEnd(true); }, 700); }
   else if (G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
 }
 
@@ -725,7 +830,11 @@ function onSquare(sq) {
   if (G.mode === 'cpu' && s.t !== 'w') return;
   if (G.sel >= 0) {
     for (i = 0; i < G.legal.length; i++) {
-      if (G.legal[i].f === G.sel && G.legal[i].to === sq) { doMove(G.legal[i], false); return; }
+      if (G.legal[i].f === G.sel && G.legal[i].to === sq) {
+        if (G.legal[i].pr) openPromo(G.legal[i]);
+        else doMove(G.legal[i], false);
+        return;
+      }
     }
     if (sq === G.sel) { G.sel = -1; G.msg = ''; render(false); return; }
     if (!p || side(p) !== s.t) {
@@ -764,10 +873,11 @@ function undo() {
   if (!G.over && G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
 }
 
-function showEnd() {
+function showEnd(live) {
   var t = '', p = '', pic = '', win;
   if (G.over === 'mate') {
     win = G.s.t === 'w' ? 'b' : 'w';
+    if (live && (G.mode === 'two' || win === 'w')) play('win');
     t = 'Schachmatt!';
     if (G.mode === 'cpu') p = win === 'w' ? 'Du hast gewonnen. Super gespielt!' : 'Diesmal hat der Roboter gewonnen. Probier es gleich nochmal!';
     else p = (win === 'w' ? 'Weiß' : 'Schwarz') + ' gewinnt. Super gespielt!';
@@ -789,14 +899,33 @@ function openMenu(first) {
   $('mClose').style.display = first ? 'none' : '';
   $('menu').className = 'ov on';
 }
-function closeOv() { $('menu').className = 'ov'; $('end').className = 'ov'; }
+function closeOv() { $('menu').className = 'ov'; $('end').className = 'ov'; $('promo').className = 'ov'; G.pend = null; }
+
+/* Umwandlung: das Kind sucht sich die neue Figur aus */
+function openPromo(m) {
+  var h = '', i, k = ['q', 'r', 'b', 'n'], w = isW(m.p);
+  for (i = 0; i < 4; i++) {
+    h += '<button class="tile" data-pr="' + k[i] + '" aria-label="' + PNAME[k[i]] + '"><span class="pic">' +
+      glyph(w ? k[i].toUpperCase() : k[i], 'mini') + '</span><span class="tl">' + PNAME[k[i]] + '</span></button>';
+  }
+  $('pTiles').innerHTML = h;
+  G.pend = m;
+  $('promo').className = 'ov on';
+}
+function choosePromo(pr) {
+  var m = G.pend;
+  if (!m) return;
+  G.pend = null;
+  $('promo').className = 'ov';
+  doMove(withPromo(m, isW(m.p) ? pr.toUpperCase() : pr), false);
+}
 
 function layout() {
   var W = window.innerWidth || document.documentElement.clientWidth;
   var H = window.innerHeight || document.documentElement.clientHeight;
   var wide = W > H * 1.1 && W >= 640, size, sideW, inner, sq;
   if (wide) {
-    sideW = Math.min(340, Math.max(240, Math.floor(W * 0.3)));
+    sideW = Math.min(350, Math.max(240, Math.floor(W * 0.33)));
     size = Math.min(H - 56 - 44, W - sideW - 70);
     app.className = 'wide';
   } else {
@@ -822,6 +951,21 @@ board.addEventListener('click', function (e) {
 }, false);
 $('bUndo').addEventListener('click', undo, false);
 $('bNew').addEventListener('click', function () { openMenu(false); }, false);
+$('bSnd').addEventListener('click', function () {
+  sndOn = !sndOn;
+  try { window.localStorage.setItem('kinderschach-ton', sndOn ? 'an' : 'aus'); } catch (e) {}
+  renderSnd();
+  if (sndOn) play('move');
+}, false);
+$('pTiles').addEventListener('click', function (e) {
+  var el = e.target;
+  while (el && el !== this && !el.getAttribute('data-pr')) el = el.parentNode;
+  if (el && el !== this) choosePromo(el.getAttribute('data-pr'));
+}, false);
+$('pCancel').addEventListener('click', function () { G.pend = null; $('promo').className = 'ov'; }, false);
+document.addEventListener('touchend', audioUnlock, false);
+document.addEventListener('click', audioUnlock, false);
+renderSnd();
 $('mClose').addEventListener('click', closeOv, false);
 $('eLook').addEventListener('click', closeOv, false);
 $('eAgain').addEventListener('click', function () { newGame(G.mode, G.lvl); }, false);
@@ -856,7 +1000,10 @@ if (!hadGame) openMenu(true);
 else if (G.over) showEnd();
 else if (G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
 
-if (typeof window !== 'undefined') window.__schach = { G: G, onSquare: onSquare, pickMove: pickMove };
+window.__schach = {
+  G: G, onSquare: onSquare, pickMove: pickMove,
+  setFen: function (f) { G.s = fromFen(f); G.hist = []; G.mv = []; G.keys = [posKey(G.s)]; G.legal = legal(G.s, false, false); G.over = ''; G.sel = -1; render(false); }
+};
 })();
 </script>
 </body>
