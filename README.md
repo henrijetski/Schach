@@ -1,6 +1,6 @@
-# Schach für Kinder
+# Dino-Schach
 
-Werbefreies Schachspiel, läuft auch auf alten iPads.
+Werbefreies Schachspiel für Kinder mit Dino-Figuren, läuft auch auf älteren iPads.
 
 Spielen: https://henrijetski.github.io/Schach/
 
