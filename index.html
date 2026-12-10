@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Schach">
+<title>Schach für Kinder</title>
+<meta name="claude:search" content="A simple, ad-free chess game for children that runs in the browser and is built to work on old iPads. Tap a piece to see dots where it may move, play against the computer on three levels or with two players on one device, and take moves back. A wooden toy board on a bright blue background with big yellow buttons and German texts. Also called Schach, Kinderschach or chess for kids.">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAX2klEQVR4Xu2deVhTVxbA73vZE5IAYRdkcWNRBDdc64K4d9OqaK1auzjT6bRjp7Vq97GtrVWnOnWstR2dsbWtVEesdaPouFBUtIggqICyGBJZAoSQkPXN9/KeERHQ5L0sL97f5x9+Ce/l5Z6Tc88595x7kYQlxQAC6Qw2hmFwZCCdgsJxgXQFVA5Il7ABgNMKBE4rEDuB0wqkm2kFziqQLoA+BwRGKxD7gT4HBFoOiP1AnwPSdbQCgxVI19EK1A5IF0CHFNKN5YCmAwItB8Re4LQCgXkOiP3APAcEhrIQ+2Hbf4njpNXMcvxiyG2ywva4ZjBcoRxQJ+jFNp7O1hLn+hxpNU/ROy6Q9hBakhX2k5OGxYmhLNQM1+C8cUYxa4qU9n/Oe2LIvaTVPEW7BDEAUPr1AgOT4GzicvAxp1tBUNqtxiQF9DPcg3Xk6VQQmn2OSYrZ7hkYiBV6x5/OULbDk63e/JGTRHb63zucdOfRixY76c7Oe2YAwJFzpbbHnqSYfTQ0g5ZvQZvloFdnIVSgSxbOzXNA3AcNFX70WI5JijnuGwVIJ9AiETYdGgbxSCjbDnosB8QroSHPMUkJ5xRPxCoXSmkPaDkgXQKVA9IlsOPNm6HoksI8h3dDST1gKOvVUNIN6HNAoEMKcQDoc3g3lOYVGMpCYJ6jC+rQQBDQCypIp6AAw6j+YygIEjp67rbMnLU7s/TSSIZ+iftATbgP77TSd0L6th8Otmo0dbW163ZmtYnC7jfSDx0PqXJwBD5las6J7Ky1mzaPT5vU1KjamHHKyPd/6OTfLQ+pcggCeqxf83FgUPCEyVP+/uW2kWMeqa+r23nqhtFkgfphg4Ylew8ZTQOGomzOAz7MybziGvnNydNnsFgsDofz+dav+8XHlxSXbPv25APegSFQW7KndLUnbSi272LDukPlhYYeqDjwvpLLPncZADBh8mTiL0U+Ppu2/UsskXz37e5r5bfuezlToChcL5lWzBasqLRSqVBkHsr+cFeO0ieuGyui0uiVjVoURQcOGmITc3hEz+XvvG+xWL78189Mkb2zoaMd0gOoqG3R6doGD0s5cPzUqLHj1m/e/ltTAFck7fTRGlraAAAmDHC53PZ/8OScuVExMbm556uqvcV4UDMdXuJzlNfrAQCPznzKXyb7dOMX73+ydu/efdk1PK5QfK9++Ip4AAC93pCbe7b9uwiCjE1Nwzc1OJbnAQpPC5S0w0umlVKFGkGQcRMnEiM6e/6CD9dt+Dnz5ytYJIJ2/I6BEn6ETMRls4pLrnSQQJ9+sQCAi4VltEiG6XiDcuhN5iplfVRMr4DAIJs8npg9N33h4q++3oFEDr9XSMP7BbNQpFZxs8NbEZF4qvSmvJbpcqUFb1COmgatxYL1jY3rMCKvr3q7R3j4jv8eE8pCO7zVr4cvAKDxlqLD6xIp7qa0anGnBOINPke91cHkCwQdxMkXCF5dvqKw4GKtoOPSGo/NAgAo5NUdLrmlVAIAfEQdb8VYKPkcdHbZd8B5feUdeuF9LpXuzll/5PDhN95p8vPDTYKNtKnTwyN6fvOf3SkpSe2TMs1qLQBA6tsxX/728uUAADFqov3hnde/b+2yf8sZ6usNNaRJiX3Cw4Oqq2vHjUvNz89D23mgLBZr5QerT5/4X4exCxSBeYuenThlavvX/7H+s3qlHLcc/AfNtHo61NLXTrQcruSxGWM3b8loVFRduJA/dOjg9h89bmLauIl4gHpfliz9Y0lR0YnsrN+v15sAe9awcCHPS8bHMbzB5wAAjBudiAEg5nOUNfhP3zFEPj5ffLP9uT/+CQBw6bry84MlZQq1Y7fyGCj5HN4QrQAAMvYcQxH8P+E9OgYmdoGi6Gsr3/p04xdsNqdR3fpVVsnxohq77uBNeMPCW0Wlcu/+EwCAqJiYxORBVMRz9GiW2WSa8eTMzf/awRcIMAw7eKEqI7fCbKE2e7sJSnbDO/pWNm7JMJvxOow33n6PxcJjVIeRSn2Th4wovJg/etz4r7/7QSyWAADOXVNuyy7V6k0O35ahML6G9Hz+1TPW9ffho0Y/oOPZDSkpQwclJycNHfP22+8OTB60Y/ceP3883C2vUW399Vprm5FhYn7Ia0j/+dVeAHBf4c13P6BFcp+sWS0SiT5as2586pTg4KCtO3f5+OCrdzX16q2/lrbomKYfFGC2Q3rsxIWSq5UAgJnp8/rGdUyfO0ZISPDbb70JADh5KicucaihTffPHf/h8/l4RrVB/VX2Q6QfDFYOC4Z9tf0AUcf1yut4ZrM9BQWFP/yYsXHT5uxjx+3VkmV/+XPqhPEAgFu3aoc/MlmpVH6+9Wu2tQZR2aD+5lip3mi2955MhMF5jqzsvMoqfOXs+ZdelgWQpYFGo3HNJ5/16pOQNChl3vxFW77cNmTwXTmxB4HD4Rw98vOK5a8BAAwGw2Ozni4rv/7ux58Q18rr1d+dvmHBGBG/UIpXmGo5LBi2Y9dR6/qI74JnnyPEVlVVnTLikVVvvXf9+g3CEdn+9ZdCoSOraCiKrlnzYebe7/l8vsViWbL0lYpq+TNLnic+qKSqft+5jot23gdTlSP7+IWKCrwa45klzwtFIgCATqd7Yuac/PwCPocVJOHHBIkTImTvv/GXFnWzw2J77PHHTx07KJHgAe3rK96VBIaOGjuOuFvulZqcEnwJ14thag3pdxm4J+HjI15w+9e84e+bCi5eCvUVxASJA8R8PoeFYZa/b93mLwugIr8hKcPzcn4NDMRv8vKrr4+akBYRGUXc8MDv1TcbWqnc3OlQmlWY6XOcvXDl6tVyAMC8RYvF1p81AOD4sRM9A0R+1vpQgvnPLIjvP4C6APrG9889cVgsFmMY9tzSV9IXLiacU5PJvCunss3gyc4pJe1g5LSyZ38uUd2z8PkXbbJX19UIuXctos5/9gXqmkHQq1987vGfeTye2WxetuK9hc+Td65rVO/J81rng5HKoVZr8JaktEn+MhkhPLPZbGy9y7fw8fGJjI6hSzkAAAnJw7IyvwMANDU17/hxX8rIUcTNL5YpCyoaaPwgz4GRC29cLm7VsXbBpFbbajDg3Qk2YhP60z7KY9KmbVn7DgCgqKhYbWIRmVMAwP7fazxz5YXSpGJdeKN4BzeE+xwOPn1oW/FSPwKxWELUBhMIRaJlK1bRrhwAgKXLlr+QPgMAsOe/+8ekkd2U6pbWgwWe2QdFSbiMrHRSa3S4cujuKAcAYMV7H1y5fNlHIukRHp46earNUaUXBGVt3PLlyTNDr1Yotu/aM2FYYnHhJQDA2ZLqgRE+fUI777FjKIysITUY8NVzbetdYeTjT8153CVHDwok/pnffpk0fqZK1dhsAGw2x2TCV+MOFdb1DpEi1pojT4GaWWekQ4phePVGmw63H26h34i0f76DB0pZx04OHTWGeIZqRX1+RaNbnsdJMNLnMBrwXyrL2nviLtJfXjkxGc+GZefk2aawo0W3jNayI4+Bks/BSMuh0eATCodzV4+8ixFIAzasXunvw6uorO4VT6baGlRNueWOZ+s9DUYqR6vV2+Dx7iRD3UJ86uxV8x8BAGQeOh4cSu43d6JI7jV7RzFPOfQms06LxyntY1e3wOLyZy95aXRsSKtW6x8aQTyDukVzodqzF1weGObVkDZryUI9qa/fA39NZxGePOHPM0dy2axfjv4vKCSE+JiTxQpPqVZ/2GpIdYiQkIEtd+5GUDZn6JQ5s4ZHten1/iGk8airVxUpvaFPn3nTitpMuhqhYT3cqBY2eg6d9HRqokzMP3z8tJ8/udZz+mq9JzwbRZyYIXVSX3ne1sPEdw7t4RHKweLyU19atcLi+8bq7T1792s89xsAoKJK7p+yKD62p008tLftuwCU8s7n1JJw9lNZSfYnErvweAJcadSiORNCg/xO513kcMgO/f2Hz7v92SgKl3nTSnk5Xh/KYrOjYmg+7UAhlx/5xZF9JlGOSCQNffWFx6pv1sQlJhE6cTTrFNN3CGKYcqjUpvq6OgBAz8go22+ULrZs3HDyWLZjd+NIIxfPSQ0KkN6sbSLuoNPpfj2Jt+IxF4aFsqU3SEcvLiGB3kEvL722L2N3cZGD4mQLQ4QCwaI5qTlnz9uKjA5nnaP3Ie3moQplr5SRW7wlDrK7G6V7Vr+10mw2t7U5uJiHoCy2KHjJ3IkoigT2IGPagouX6hpa7Jaox8CsaQUpuFRMDF1iUjKNY/jT97vyzuRaMBAcHOzwbdk+YWEh/tNShxSUlCHWlXsMw07kXnP4hm6HScqBcH0v5ecDAARCYUJiIl1jV156bc3778TE9ucLhL2tm9Q6BlsUDBD0xacnF1y63O92kWL2cXfPLBRg0pJ9RU1rqwYvLR6SMpxoDrBhsTi4UK5qaHjlhSUDBw89/lueUa8bMx5vkXUMBGGxBbIxKfHhYQFCCblPIT6zqNy41PLQLNlfuFhKiG3EaLK+5tfsY08veDYsPEYsDTIa7d4coVGlenHBvKDgkJz84qgQv6CQkJFjxjqmGQRsYRCCILOmjSgpryC2kcEw7Gx+BZV7uhHGTCssnuTM7X3sx6amaTSaOXMXpE2asev7HxUKpVarvXSpyK5xLC4qnDtjqtTXt1qlbVTKMUPb4hf/QDE8Zgvxfu7ZM0b9nn/JVv5O7C3DRJjTDskPPn/2DAAgpnef4NDQKdMez/hpL4ogEgEnSML3E3F1D1w1eO1KyQcr30x/dNrAwUMq6zRnf8sJkvD79Iudt3AxRRGiXAnC4g2Ii+obEyYLJreuO3smz23VYZRmFcacSI0UXb1FlHGkTZ1WVVWdk5Mr8+EFSvioNS4wY8iQIfffKm7VslfPnflNIZeHhIZNnz1v5w97m+pro4MkCIp+uG4DRbNBziwCf6NGMXPaiKIyFfGKpqXlSrm71uEoLW4wo6mJLZCd/B95+tr0J57kcrkRMlGwVEBoBh6/8DjE5jvdUF5Wlrn3J5PZEjd4ZIlc9cn6L5obaqMCJRaLZdUHq/sPJNPeFGFZj5icPG7Q6TPnbBUeZy+Q3pKLoWY4GOJzoDzJiewsAEB8/wG9+vTNPXFcfPcO1FG97r/OsvS5FwCG5ReX7dl/UKFQSoXcyAAxhlnmLXo2/ZlFdImNxcdLkJISojksrP9A0phd+N0+f8hDYIZDWnnt4o1yvK0+fgBeykv0idhAUfQvb67sfkC//2H39auXjWZLi3VHwAAxv4efEMOwmXPT3/rbh91faxcoVwoQFEGQiWOSWDzSmF0uLEJ5+CYizIIZeQ5fMZ/HxzfoOfLLAXVzc0LiQNsox/cf8M2uH8dOwM9oMplMP+35770CuHLl6qsvvyLgsmvVbQAg4f6iIAkutlnp8z74dB2RzaQLBGWxOD7WmSX5phJfI7QeGaZXc8g6INdCaWJhRrSSV1B6XYF3sreo1Z+8/+7gYSl7DmVt2LL1wPGTGQePDLM2vMvlNeNTp1gsltKrV3LaHZOgUjXOnJUu5YI2ozk5OmBQdIBEgCfQ/rTsr39bu779EQt0gfLwLUPGjRxw7nx+SBhZlS5vdjBNRwlKusGQaaX4WnWz1qDS4H30mXsyNn32aWxCwuTpj0b36k2M3cFDR5IGpcjlNYhRt3Th04OGDiNeb2lpmTrtMW29HAPY6LgQTZtJpzfyeLw1n296adlfKY1716BcXDl8JSIxH4nvT6b5y+SkFWEQzPA5npoxUiTkK5t1xKFMW/+x8aVnF91S4Cu0JpNpxcp3Zjw6U9WgSuwd8f6K5bPS5wuEeBGyXF4zZsz4+sprLBTxFfEulNdr2wwRkVG79h14bKYT22oR67SCZ3KHxEpl5DaHxSVXWdz7xFOeBjN8jgB/ybvL0gEAteq26oZWk9lyIjtr4ohhi+fNHTVyzKdr1/PYaJ9QaWlxoUAofHrxErPZvGHdurEpwwwNcp3BxOdxdHoThmETp07LOHg4lu5akA5gLNL3HDkkVqs3EO/WKpWomOxdcCGU5hUnFhjTyx8WTikurf737uyWNmPrLZNMzJOJeHk5pwAA/UKlKILwBfzwiJ6qhvrZM6Yq5DfNZrNWZ1DqjDGhfmajkcVmv7Zi1eIX/0DvU3UKl++jR1CAWUYOifvl1GEWi2U24/uGqcz8Tk659WAYoxwAgE2rX4gKD/x4U4bRZK5TtzW06H1FXF8hl89hsVDkjfQxlYqGLYXFOkON1mDSGkxcFqtfhMxkMMgCAjdt+yZp8J3DyZ0KgiAoW2AxtoaF+CtqqqJ79S67dhXf/VhtYJZyMMPnsPHa0idOZ346KjYYRRALhqk0+sp6TVK0bM0zKVKs5XRBWVWDpq6lrVVv4rFZsREBJoMhulfv7/cfcJlmEKAcsvNKKkJ79+tHvGgrL2UKbLzMkFHE9g5fNTO5oaXtZLGysEo1e0RMXDh+IqRaa8gqIM/w4rDQhMggnU6XNHjIlh07Xd9Vi3JEAODhyYC4KKk/WV12vaIyNdjPYnbhuS3UhMukaaU9MjH/yZSoJ1PI/WLxXdvOVxlMZhGPnRwtY3EEdaqmgYMGf7Vzl8iHjB1cCYaSbXmJsZGVDeQ+IjfKyoTTn9Dcwo95YARshtmNrhnfP3TSwB4BEv63v8kLy27GJiRs3fmdWzQD35LKAIhKtcT46MJDZcRT6/V6A4fcUtc1UBQuw3yObujhLwqSCs6UNxWW3fSXyf7x9XbiEC63YLKQJjkqIkjV2GQrBmg2MmnAmZHneEAaNfpf8q4jCLJu85awHuEPeJUzQFh3NpbR69ThPcnOTVWri/fCppTnYJIi35fsa2qDwTh7/oKUkaPv+8dOhS+4swbLRY2R0dHExykb8QJppuBEh9R5feWd9u+Xlt8895+PJFLpa6uccrC7XQhF4qPrdhCX6KrKeo9/kvh/fUPT6DepFiPeCzzL/j5kHjqHYdi8hYvd6GrYYLPZLA7XbMRz56F+Qr6ATHsoFAoEZWMWV0Wz1DxStnV7a8ZjNJqOZOEbY8ylr6aLImyekFCOMD8hyiItdN0tJcLmYwaXTS6UhOslPsflkhuaFk3fuLjg2xtzuR02n7QWIb5C0+0DrRvq6wHi5k0QHxwvUY7CEvxIL3obaCnC5pFny0lFXF0beaKD2WxuslYdMAIvUY7KajxXHRAY5EGDziarNxAAMMudCFZZy5hdbL0kz9FsPZ6H4kH29GLE7uy+bTHobFtgy5Wu3B+dYp6D0uWe4s4SdltjbbP2EAztakYt+lapFF8dBAA0NLjQclATrpdMK4TN0LSoPUQz8PrF9glGQ6ttZVjd4same/vwloU3a3tB7S0POi7JhKG2DCNm0NqUQ9PugClnQymQBd6S5yD6IomCKw+BxRPYKoo5qElye1ppf/qY86GkHk5Mn7sSNgefVhRyuUbTYjuXz71MX3Kn9WEyAO+9+TrxPFprOzgj8BLlkIrJuDH90elcHnkOy53jI2//fmyvtD9Z8t4X271755fXzZ/Z6q3a39b2KvFicxO5BWVrSwuwlh97vn54iXJE9iRL8W6Uk5U1HktzczOCcjDzXQedeibMqyHtlNAQWbGc/Gl6CH+akjC+P9kLWduse2nbaeLBmi1FrtOMh7OGtAO9Il3fL3QfNh++vPlwJxs+NTZ5UDKme7wkzxEVESQUMGNBS6vTG00urgdzEC9JnyMIEtvbnXWBduFC40EpReolDikA4PhPH9kloU5xcfWah+Ml0wrEGUDlgHSJl4SykM6hGMpSSr5DPBuKwoXTCqRLoHJAulMOSqEwAFgmfz0cYA/EKhdKwoWWA9JdtAJHx0uhLFl6LEcmD84sngUtEvGSdkjIPVC2GzSempDJWwcl5CHQJQskcnonO8k7zON6slIS4i7o0gw6LQcBjU8GcQB6x5+Weo67gulM3mcOfCsIdawjTymx0eFyOo7UuOd5MrlQP1wNPuZ0KgauJzSc8dbpI+2D+uFC9nE/o1sxcLHSk+foFKgfrsF544z0nLbH2d/hCcNyZ3/Ew8k+7lqnfnFXKIcNqCW04GydsOFS5YAwCyf6HBCmA2tIIV0CLQcEKgfEfqDlgHQJrOeAwGkFYj9sOiqGIN4J7HiDQJ8DYj8wWoFAhxRiP9ByQKDPAbEfGMpCoM8BsR/oc0CgzwGxH2g5INDngNjP/wHpJBcy+vnnBQAAAABJRU5ErkJggg==">
+<style>
+/* VOICE: fröhlich und ruhig, für ein Kind ab 6
+   IDEA: ein Holz-Schachbrett aus der Spielzeugkiste
+   PICTURE: das Brett selbst, groß, im Holzrahmen
+   COLOUR and TYPE: Spielzeugblau, Holz, Sonnengelb; Fredoka mit Systemschrift als Ersatz
+   LAYOUT: Brett zuerst, Steuerung daneben (quer) oder darunter (hoch)
+   Alles in ES5 und altem CSS, damit Safari ab iOS 9 es schafft. */
+*,*:before,*:after{box-sizing:border-box;-webkit-box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:#1b45a6;min-height:100%}
+body{background:#2456c7;background-image:linear-gradient(#2b62d6,#1b45a6);min-height:100%;color:#fff;font-family:Fredoka,"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button{-webkit-appearance:none;appearance:none;border:0;border-radius:14px;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;min-height:50px;padding:12px 18px;margin:0 8px 12px 0;cursor:pointer;color:#1b2a52;background:#ffd84d;box-shadow:0 5px 0 #c99f17;touch-action:manipulation}
+button:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 #c99f17}
+button.sec{background:#fff;box-shadow:0 5px 0 #b3c2e8}
+button.sec:active{box-shadow:0 2px 0 #b3c2e8}
+button:focus{outline:3px solid #fff}
+button[disabled]{opacity:.45}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{-webkit-transition:none!important;transition:none!important;-webkit-animation:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#hd{text-align:center;height:56px}
+#hd h1{margin:0;font-size:34px;line-height:56px;font-weight:600;letter-spacing:1px}
+#hd .mini{font-size:34px;vertical-align:-6px;margin-right:8px}
+</style>
+<div id="hd"><h1><span class="mini w"><span class="f">&#9822;</span><span class="o">&#9816;</span></span>Schach</h1></div>
+
+<style>
+#main{text-align:center;padding:4px 12px 28px;font-size:0}
+#frame{display:inline-block;vertical-align:top;padding:10px;border-radius:16px;background:#6e4423;background-image:linear-gradient(#83542d,#5b371b);box-shadow:0 8px 0 #3d2410,0 18px 36px rgba(0,0,0,.35)}
+#board{position:relative;width:320px;height:320px;font-size:40px;border-radius:6px;overflow:hidden}
+.sq{position:absolute;width:12.5%;height:12.5%;cursor:pointer}
+.l{background:#f1d9a8}.d{background:#b57a48}
+.l.last{background:#f6e381}.d.last{background:#d4ae45}
+.sq.sel{background:#ffd84d}
+.sq.chk{background:#ff6f5e;background-image:radial-gradient(circle,#ff9a8c 0,#e23b26 85%)}
+.sq.mv:after{content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(45,28,12,.32)}
+.sq.cp:after{content:"";position:absolute;left:3%;top:3%;width:94%;height:94%;border-radius:50%;border:.09em solid rgba(45,28,12,.34)}
+.cf,.cr{position:absolute;font-size:.18em;font-weight:600;line-height:1}
+.cf{right:6%;bottom:5%}.cr{left:6%;top:5%}
+.l .cf,.l .cr{color:#a8703f}.d .cf,.d .cr{color:#f6e3bd}
+#board.small .cf,#board.small .cr{display:none}
+#pcs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pc{position:absolute;width:12.5%;height:12.5%}
+.pc.go{-webkit-transition:left .26s ease-out,top .26s ease-out;transition:left .26s ease-out,top .26s ease-out}
+.pc span,.mini span{position:absolute;left:0;top:0;width:100%;text-align:center;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans","Arial Unicode MS",sans-serif;font-weight:normal}
+.pc span{font-size:.84em;line-height:1.19em}
+.mini{position:relative;display:inline-block;width:1em;height:1.15em}
+.mini span{font-size:1em;line-height:1.15em}
+.w .f{color:#fffdf6;text-shadow:0 .04em .02em rgba(0,0,0,.35)}
+.w .o{color:#2a1b10}
+.b .f{color:#21160f;text-shadow:0 .03em 0 rgba(255,255,255,.3)}
+</style>
+<div id="main">
+  <div id="frame"><div id="board"></div></div>
+
+  <style>
+  #side{display:inline-block;vertical-align:top;text-align:left;font-size:16px;margin-left:28px;width:300px}
+  .tall #side{display:block;margin:22px auto 0}
+  #stat{background:#fff;color:#1b2a52;border-radius:18px;padding:14px 16px;font-size:22px;font-weight:600;line-height:1.25;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-3px;margin-right:10px;border:3px solid #1b2a52}
+  .dot.w{background:#fff}.dot.b{background:#1b2a52}
+  .bot{display:inline-block;width:32px;height:32px;vertical-align:-7px;margin-right:8px}
+  .bot svg{display:block;width:100%;height:100%}
+  #modeL .bot,.caps .bot{width:26px;height:26px;vertical-align:-8px;margin-right:4px}
+  .st{color:#ffd84d;font-size:18px;letter-spacing:2px}
+  #tip{font-size:17px;line-height:1.45;margin:14px 2px 16px;min-height:50px;color:#eef3ff}
+  #modeL{font-size:15px;color:#c9d7ff;margin:4px 2px 0}
+  .caps{margin-top:14px;font-size:14px;color:#c9d7ff}
+  .caps .row{min-height:34px;font-size:28px;line-height:1;margin:2px 0 8px;white-space:normal}
+  .caps .row .mini{margin-right:-4px}
+  .caps .lab{margin:0 2px}
+  .tall .caps{overflow:hidden}
+  .tall .caps .half{float:left;width:50%;padding-right:8px}
+  </style>
+  <div id="side">
+    <div id="stat"><span id="dot" class="dot w"></span><span id="statT">Du bist dran.</span></div>
+    <div id="tip"></div>
+    <div><button id="bUndo" class="sec">Zug zurück</button><button id="bNew">Neues Spiel</button></div>
+    <div id="modeL"></div>
+    <div class="caps">
+      <div class="half"><div class="lab" id="lA"></div><div class="row" id="cA"></div></div>
+      <div class="half"><div class="lab" id="lB"></div><div class="row" id="cB"></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10;display:none;background:rgba(10,24,64,.66);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:40px 16px}
+.ov.on{display:block}
+.card{background:#fff;color:#1b2a52;max-width:440px;margin:0 auto;border-radius:22px;padding:26px 22px 14px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.card h2{font-size:32px;line-height:1.1;margin:0 0 8px;font-weight:600}
+.card p{font-size:17px;margin:0 0 20px;color:#3b4a72}
+.lvl button{display:block;width:100%;margin:0 0 14px;text-align:left;padding:12px 18px}
+.lvl .k{display:block;font-size:15px;font-weight:500;color:#4b5a80;margin-top:2px}
+#ePic{font-size:84px;line-height:1;margin:0 0 10px}
+#ePic .mini{margin:0 4px}
+</style>
+<style>
+.menu h2{margin-bottom:16px}
+@media (max-width:420px){.menu h2{font-size:26px}}
+.tiles{font-size:0;margin:0 -1%}
+.tile{display:inline-block;vertical-align:top;width:46%;margin:0 2% 18px;padding:14px 6px 12px;text-align:center;background:#fff3c4;box-shadow:0 6px 0 #e3c65c;border-radius:22px}
+.tile:active{box-shadow:0 2px 0 #e3c65c}
+.tile.two{background:#e3ebff;box-shadow:0 6px 0 #aebee8}
+.tile.two:active{box-shadow:0 2px 0 #aebee8}
+.pic{display:block;height:96px;line-height:96px;font-size:66px;white-space:nowrap}
+.pic svg{width:96px;height:96px;vertical-align:top}
+.pic .mini{vertical-align:middle;margin:0 -2px}
+.stars{display:block;height:32px;font-size:27px;line-height:32px;letter-spacing:3px;color:#f2a000}
+.tl{display:block;font-size:22px;font-weight:600;color:#1b2a52;margin-top:2px}
+#mClose svg{width:16px;height:16px;vertical-align:-1px;margin-right:8px}
+</style>
+<div class="ov" id="menu"><div class="card menu">
+  <h2>Gegen wen spielst du?</h2>
+  <div class="tiles" id="tiles"></div>
+  <button id="mClose" class="sec"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z" fill="#1b2a52"/></svg>Weiterspielen</button>
+</div></div>
+
+<div class="ov" id="end"><div class="card">
+  <div id="ePic"></div>
+  <h2 id="eT"></h2>
+  <p id="eP"></p>
+  <div><button id="eAgain">Nochmal spielen</button><button id="eLook" class="sec">Brett ansehen</button></div>
+</div></div>
+
+</div>
+<script>
+(function () {
+'use strict';
+
+/*ENGINE START*/
+var VAL = { p: 100, n: 300, b: 315, r: 500, q: 900, k: 0 };
+var NO = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+var KO = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var RD = [[-1,0],[1,0],[0,-1],[0,1]];
+var BD = [[-1,-1],[-1,1],[1,-1],[1,1]];
+
+function isW(p) { return p >= 'A' && p <= 'Z'; }
+function side(p) { return isW(p) ? 'w' : 'b'; }
+
+function startState() {
+  var b = 'rnbqkbnrpppppppp'.split(''), i;
+  for (i = 0; i < 32; i++) b.push('');
+  b = b.concat('PPPPPPPPRNBQKBNR'.split(''));
+  return { b: b, t: 'w', c: 'KQkq', ep: -1, h: 0, f: 1 };
+}
+
+function fromFen(fen) {
+  var parts = fen.split(' '), b = [], i, ch, rows = parts[0].split('/'), r, k;
+  for (r = 0; r < 8; r++) {
+    for (i = 0; i < rows[r].length; i++) {
+      ch = rows[r].charAt(i);
+      if (ch >= '1' && ch <= '8') { for (k = 0; k < +ch; k++) b.push(''); }
+      else b.push(ch);
+    }
+  }
+  var ep = -1;
+  if (parts[3] && parts[3] !== '-') ep = (8 - (+parts[3].charAt(1))) * 8 + 'abcdefgh'.indexOf(parts[3].charAt(0));
+  return { b: b, t: parts[1], c: parts[2] === '-' ? '' : parts[2], ep: ep, h: +(parts[4] || 0), f: +(parts[5] || 1) };
+}
+
+function onB(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
+function attacked(b, sq, by) {
+  var r = sq >> 3, c = sq & 7, i, rr, cc, p, d;
+  var w = by === 'w';
+  var P = w ? 'P' : 'p', N = w ? 'N' : 'n', K = w ? 'K' : 'k';
+  var R = w ? 'R' : 'r', B = w ? 'B' : 'b', Q = w ? 'Q' : 'q';
+  rr = w ? r + 1 : r - 1;
+  if (rr >= 0 && rr < 8) {
+    if (c > 0 && b[rr * 8 + c - 1] === P) return true;
+    if (c < 7 && b[rr * 8 + c + 1] === P) return true;
+  }
+  for (i = 0; i < 8; i++) {
+    rr = r + NO[i][0]; cc = c + NO[i][1];
+    if (onB(rr, cc) && b[rr * 8 + cc] === N) return true;
+    rr = r + KO[i][0]; cc = c + KO[i][1];
+    if (onB(rr, cc) && b[rr * 8 + cc] === K) return true;
+  }
+  for (i = 0; i < 4; i++) {
+    d = RD[i]; rr = r + d[0]; cc = c + d[1];
+    while (onB(rr, cc)) {
+      p = b[rr * 8 + cc];
+      if (p) { if (p === R || p === Q) return true; break; }
+      rr += d[0]; cc += d[1];
+    }
+    d = BD[i]; rr = r + d[0]; cc = c + d[1];
+    while (onB(rr, cc)) {
+      p = b[rr * 8 + cc];
+      if (p) { if (p === B || p === Q) return true; break; }
+      rr += d[0]; cc += d[1];
+    }
+  }
+  return false;
+}
+
+function kingSq(b, col) {
+  var K = col === 'w' ? 'K' : 'k', i;
+  for (i = 0; i < 64; i++) if (b[i] === K) return i;
+  return -1;
+}
+function inCheck(b, col) {
+  var k = kingSq(b, col);
+  return k >= 0 && attacked(b, k, col === 'w' ? 'b' : 'w');
+}
+
+function addMove(ms, f, to, p, x, fl, pr) {
+  ms.push({ f: f, to: to, p: p, x: x, fl: fl, pr: pr });
+}
+
+function pseudo(s, capOnly, allPromo) {
+  var b = s.b, t = s.t, ms = [], i, j, p, ty, r, c, rr, cc, to, x, d, dirs, offs, k;
+  var w = t === 'w';
+  var promos = allPromo ? ['q', 'r', 'b', 'n'] : ['q'];
+  for (i = 0; i < 64; i++) {
+    p = b[i];
+    if (!p || side(p) !== t) continue;
+    ty = p.toLowerCase(); r = i >> 3; c = i & 7;
+    if (ty === 'p') {
+      var dir = w ? -1 : 1, start = w ? 6 : 1, last = w ? 0 : 7;
+      rr = r + dir;
+      if (rr >= 0 && rr < 8) {
+        if (!capOnly && !b[rr * 8 + c]) {
+          if (rr === last) {
+            for (k = 0; k < promos.length; k++) addMove(ms, i, rr * 8 + c, p, '', '', w ? promos[k].toUpperCase() : promos[k]);
+          } else {
+            addMove(ms, i, rr * 8 + c, p, '', '', '');
+            if (r === start && !b[(r + 2 * dir) * 8 + c]) addMove(ms, i, (r + 2 * dir) * 8 + c, p, '', 'd', '');
+          }
+        }
+        for (j = -1; j <= 1; j += 2) {
+          cc = c + j;
+          if (cc < 0 || cc > 7) continue;
+          to = rr * 8 + cc; x = b[to];
+          if (x && side(x) !== t) {
+            if (rr === last) {
+              for (k = 0; k < promos.length; k++) addMove(ms, i, to, p, x, '', w ? promos[k].toUpperCase() : promos[k]);
+            } else addMove(ms, i, to, p, x, '', '');
+          } else if (!x && to === s.ep) {
+            addMove(ms, i, to, p, w ? 'p' : 'P', 'ep', '');
+          }
+        }
+      }
+      continue;
+    }
+    if (ty === 'n' || ty === 'k') {
+      offs = ty === 'n' ? NO : KO;
+      for (j = 0; j < 8; j++) {
+        rr = r + offs[j][0]; cc = c + offs[j][1];
+        if (!onB(rr, cc)) continue;
+        to = rr * 8 + cc; x = b[to];
+        if (!x) { if (!capOnly) addMove(ms, i, to, p, '', '', ''); }
+        else if (side(x) !== t) addMove(ms, i, to, p, x, '', '');
+      }
+      if (ty === 'k' && !capOnly) {
+        var opp = w ? 'b' : 'w';
+        if (w && i === 60) {
+          if (s.c.indexOf('K') >= 0 && b[63] === 'R' && !b[61] && !b[62] && !attacked(b, 60, opp) && !attacked(b, 61, opp) && !attacked(b, 62, opp)) addMove(ms, 60, 62, p, '', 'ck', '');
+          if (s.c.indexOf('Q') >= 0 && b[56] === 'R' && !b[59] && !b[58] && !b[57] && !attacked(b, 60, opp) && !attacked(b, 59, opp) && !attacked(b, 58, opp)) addMove(ms, 60, 58, p, '', 'cq', '');
+        }
+        if (!w && i === 4) {
+          if (s.c.indexOf('k') >= 0 && b[7] === 'r' && !b[5] && !b[6] && !attacked(b, 4, opp) && !attacked(b, 5, opp) && !attacked(b, 6, opp)) addMove(ms, 4, 6, p, '', 'ck', '');
+          if (s.c.indexOf('q') >= 0 && b[0] === 'r' && !b[3] && !b[2] && !b[1] && !attacked(b, 4, opp) && !attacked(b, 3, opp) && !attacked(b, 2, opp)) addMove(ms, 4, 2, p, '', 'cq', '');
+        }
+      }
+      continue;
+    }
+    dirs = ty === 'r' ? RD : ty === 'b' ? BD : RD.concat(BD);
+    for (j = 0; j < dirs.length; j++) {
+      d = dirs[j]; rr = r + d[0]; cc = c + d[1];
+      while (onB(rr, cc)) {
+        to = rr * 8 + cc; x = b[to];
+        if (!x) { if (!capOnly) addMove(ms, i, to, p, '', '', ''); }
+        else { if (side(x) !== t) addMove(ms, i, to, p, x, '', ''); break; }
+        rr += d[0]; cc += d[1];
+      }
+    }
+  }
+  return ms;
+}
+
+function stripRights(c, sq) {
+  if (sq === 60) c = c.replace('K', '').replace('Q', '');
+  else if (sq === 63) c = c.replace('K', '');
+  else if (sq === 56) c = c.replace('Q', '');
+  else if (sq === 4) c = c.replace('k', '').replace('q', '');
+  else if (sq === 7) c = c.replace('k', '');
+  else if (sq === 0) c = c.replace('q', '');
+  return c;
+}
+
+function make(s, m) {
+  var b = s.b.slice(), w = s.t === 'w';
+  b[m.to] = m.pr ? m.pr : b[m.f];
+  b[m.f] = '';
+  if (m.fl === 'ep') b[m.to + (w ? 8 : -8)] = '';
+  else if (m.fl === 'ck') { if (w) { b[61] = 'R'; b[63] = ''; } else { b[5] = 'r'; b[7] = ''; } }
+  else if (m.fl === 'cq') { if (w) { b[59] = 'R'; b[56] = ''; } else { b[3] = 'r'; b[0] = ''; } }
+  var c = s.c;
+  if (c) { c = stripRights(c, m.f); c = stripRights(c, m.to); }
+  return {
+    b: b, t: w ? 'b' : 'w', c: c,
+    ep: m.fl === 'd' ? (m.f + m.to) / 2 : -1,
+    h: (m.p === 'P' || m.p === 'p' || m.x) ? 0 : s.h + 1,
+    f: w ? s.f : s.f + 1
+  };
+}
+
+function legal(s, capOnly, allPromo) {
+  var ms = pseudo(s, capOnly, allPromo), out = [], i;
+  for (i = 0; i < ms.length; i++) {
+    if (!inCheck(make(s, ms[i]).b, s.t)) out.push(ms[i]);
+  }
+  return out;
+}
+
+function perft(s, d) {
+  if (d === 0) return 1;
+  var ms = legal(s, false, true), n = 0, i;
+  if (d === 1) return ms.length;
+  for (i = 0; i < ms.length; i++) n += perft(make(s, ms[i]), d - 1);
+  return n;
+}
+
+function lowMaterial(b) {
+  var minor = 0, i, t;
+  for (i = 0; i < 64; i++) {
+    if (!b[i]) continue;
+    t = b[i].toLowerCase();
+    if (t === 'k') continue;
+    if (t === 'n' || t === 'b') minor++;
+    else return false;
+  }
+  return minor <= 1;
+}
+
+function posKey(s) { return s.b.join(',') + s.t + s.c + s.ep; }
+
+function pst(t, rr, c) {
+  var cd = Math.abs(3.5 - rr) + Math.abs(3.5 - c);
+  if (t === 'p') return (6 - rr) * 7 + ((c === 3 || c === 4) ? (6 - rr) * 4 : 0);
+  if (t === 'n') return 20 - cd * 6;
+  if (t === 'b') return 10 - cd * 3;
+  if (t === 'q') return 4 - cd;
+  if (t === 'r') return rr === 1 ? 14 : 0;
+  if (t === 'k') return rr === 7 ? 12 : -12;
+  return 0;
+}
+
+function evaluate(s) {
+  var e = 0, i, p, t, w, r;
+  for (i = 0; i < 64; i++) {
+    p = s.b[i];
+    if (!p) continue;
+    t = p.toLowerCase(); w = p !== t; r = i >> 3;
+    if (w) e += VAL[t] + pst(t, r, i & 7);
+    else e -= VAL[t] + pst(t, 7 - r, i & 7);
+  }
+  return s.t === 'w' ? e : -e;
+}
+
+function orderMoves(ms) {
+  var i, m;
+  for (i = 0; i < ms.length; i++) {
+    m = ms[i];
+    m.o = (m.x ? VAL[m.x.toLowerCase()] * 10 - VAL[m.p.toLowerCase()] + 50 : 0) + (m.pr ? 800 : 0);
+  }
+  ms.sort(function (a, b) { return b.o - a.o; });
+}
+
+var deadline = 0, nodes = 0, aborted = false;
+
+function tick() {
+  nodes++;
+  if ((nodes & 255) === 0 && Date.now() > deadline) aborted = true;
+  return aborted;
+}
+
+function quiesce(s, a, bt, d) {
+  if (tick()) return 0;
+  var st = evaluate(s);
+  if (st >= bt) return st;
+  if (st > a) a = st;
+  if (d === 0) return a;
+  var ms = legal(s, true, false), i, v;
+  orderMoves(ms);
+  for (i = 0; i < ms.length; i++) {
+    v = -quiesce(make(s, ms[i]), -bt, -a, d - 1);
+    if (aborted) return 0;
+    if (v > a) { a = v; if (a >= bt) return a; }
+  }
+  return a;
+}
+
+function negamax(s, depth, a, bt, ply) {
+  if (tick()) return 0;
+  if (depth <= 0) return quiesce(s, a, bt, 4);
+  var ms = legal(s, false, false), i, v;
+  if (!ms.length) return inCheck(s.b, s.t) ? -100000 + ply : 0;
+  orderMoves(ms);
+  for (i = 0; i < ms.length; i++) {
+    v = -negamax(make(s, ms[i]), depth - 1, -bt, -a, ply + 1);
+    if (aborted) return 0;
+    if (v > a) { a = v; if (a >= bt) return a; }
+  }
+  return a;
+}
+
+function rootSearch(s, ms, depth, noise) {
+  var best = -Infinity, scored = [], i, v, pick = null, top = -Infinity;
+  for (i = 0; i < ms.length; i++) {
+    v = -negamax(make(s, ms[i]), depth - 1, -Infinity, -(best - noise - 1), 1);
+    if (aborted) return null;
+    scored.push({ m: ms[i], v: v });
+    if (v > best) best = v;
+  }
+  for (i = 0; i < scored.length; i++) {
+    if (scored[i].v < best - noise) continue;
+    v = scored[i].v + Math.random() * noise;
+    if (v > top) { top = v; pick = scored[i].m; }
+  }
+  return pick;
+}
+
+function pickMove(s, lvl) {
+  var ms = legal(s, false, false), i, best, caps, m;
+  if (!ms.length) return null;
+  if (ms.length === 1) return ms[0];
+  if (lvl === 1) {
+    if (Math.random() < 0.5) {
+      caps = []; best = 0;
+      for (i = 0; i < ms.length; i++) {
+        if (!ms[i].x) continue;
+        var val = VAL[ms[i].x.toLowerCase()];
+        if (val > best) { best = val; caps = [ms[i]]; }
+        else if (val === best) caps.push(ms[i]);
+      }
+      if (caps.length) return caps[Math.floor(Math.random() * caps.length)];
+    }
+    return ms[Math.floor(Math.random() * ms.length)];
+  }
+  var maxD = lvl === 2 ? 2 : 4, noise = lvl === 2 ? 30 : 6;
+  deadline = Date.now() + (lvl === 2 ? 1500 : 2500);
+  aborted = false; nodes = 0;
+  orderMoves(ms);
+  best = ms[0];
+  for (i = 1; i <= maxD; i++) {
+    m = rootSearch(s, ms, i, noise);
+    if (!m) break;
+    best = m;
+  }
+  return best;
+}
+/*ENGINE END*/
+
+/* ---------- Spiel und Oberfläche ---------- */
+var FILL = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟︎' };
+var OUT = { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' };
+var HOW = {
+  p: 'Der Bauer geht ein Feld nach vorn, beim ersten Zug auch zwei. Schlagen darf er nur schräg nach vorn.',
+  n: 'Der Springer springt wie ein L und darf als Einziger über andere Figuren hüpfen.',
+  b: 'Der Läufer fährt schräg, so weit der Weg frei ist.',
+  r: 'Der Turm fährt gerade: nach vorn, nach hinten und zur Seite.',
+  q: 'Die Dame ist die Stärkste. Sie fährt gerade und schräg, so weit der Weg frei ist.',
+  k: 'Der König geht nur ein Feld, in jede Richtung. Pass gut auf ihn auf!'
+};
+var DEIN = { p: 'deinen Bauern', n: 'deinen Springer', b: 'deinen Läufer', r: 'deinen Turm', q: 'deine Dame' };
+var EIN = { p: 'einen Bauern', n: 'einen Springer', b: 'einen Läufer', r: 'einen Turm', q: 'die Dame' };
+var LVL = ['', 'Leicht', 'Mittel', 'Schwer'];
+var KEY = 'kinderschach-v1';
+
+var G = { s: null, hist: [], mv: [], keys: [], mode: 'cpu', lvl: 1, over: '', sel: -1, legal: [], think: 0, msg: '' };
+
+function $(id) { return document.getElementById(id); }
+var app = $('app'), board = $('board'), side$ = $('side'), sqEls = [], pcs;
+
+function glyph(p, cls, style) {
+  var t = p.toLowerCase(), w = isW(p);
+  return '<span class="' + cls + (w ? ' w' : ' b') + '"' + (style || '') + '><span class="f">' + FILL[t] + '</span>' +
+    (w ? '<span class="o">' + OUT[t] + '</span>' : '') + '</span>';
+}
+
+/* Roboter-Gesicht: 1 verschlafen, 2 freundlich, 3 entschlossen */
+function robot(mood) {
+  var ln = ' stroke="#7ef0ff" stroke-width="4" fill="none" stroke-linecap="round"';
+  var face;
+  if (mood === 1) face = '<path d="M30 49q7-8 14 0M56 49q7-8 14 0"' + ln + '/><path d="M43 59q7 4 14 0"' + ln + '/>';
+  else {
+    face = '<circle cx="37" cy="47" r="6" fill="#7ef0ff"/><circle cx="63" cy="47" r="6" fill="#7ef0ff"/>';
+    if (mood === 2) face += '<path d="M40 57q10 8 20 0"' + ln + '/>';
+    else face += '<path d="M28 35l13 5M72 35l-13 5" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/><path d="M39 60h22"' + ln + '/>';
+  }
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M50 21V12" stroke="#1b2a52" stroke-width="4"/><circle cx="50" cy="10" r="6" fill="#ff6f5e" stroke="#1b2a52" stroke-width="3"/>' +
+    '<rect x="5" y="40" width="13" height="22" rx="5" fill="#5f86e6" stroke="#1b2a52" stroke-width="3"/>' +
+    '<rect x="82" y="40" width="13" height="22" rx="5" fill="#5f86e6" stroke="#1b2a52" stroke-width="3"/>' +
+    '<rect x="14" y="21" width="72" height="62" rx="16" fill="#9cbcff" stroke="#1b2a52" stroke-width="4"/>' +
+    '<rect x="23" y="30" width="54" height="42" rx="11" fill="#1b2a52"/>' + face + '</svg>';
+}
+function stars(n) { var s = '', i; for (i = 0; i < n; i++) s += '★'; return s; }
+
+function buildTiles() {
+  var h = '', i, names = ['', 'Leicht', 'Mittel', 'Schwer'];
+  for (i = 1; i <= 3; i++) {
+    h += '<button class="tile" data-go="cpu' + i + '" aria-label="Gegen den Computer, ' + names[i] + '"><span class="pic">' + robot(i) +
+      '</span><span class="stars">' + stars(i) + '</span><span class="tl">' + names[i] + '</span></button>';
+  }
+  h += '<button class="tile two" data-go="two" aria-label="Zu zweit spielen"><span class="pic">' + glyph('K', 'mini') + glyph('k', 'mini') +
+    '</span><span class="stars"></span><span class="tl">Zu zweit</span></button>';
+  $('tiles').innerHTML = h;
+}
+
+function buildBoard() {
+  var h = '', i, r, c;
+  for (i = 0; i < 64; i++) {
+    r = i >> 3; c = i & 7;
+    h += '<div class="sq ' + (((r + c) & 1) ? 'd' : 'l') + '" data-sq="' + i + '" style="left:' + (c * 12.5) + '%;top:' + (r * 12.5) + '%">' +
+      (r === 7 ? '<span class="cf">' + 'abcdefgh'.charAt(c) + '</span>' : '') +
+      (c === 0 ? '<span class="cr">' + (8 - r) + '</span>' : '') + '</div>';
+  }
+  board.innerHTML = h + '<div id="pcs"></div>';
+  for (i = 0; i < 64; i++) sqEls.push(board.children[i]);
+  pcs = $('pcs');
+}
+
+function pos(sq) { return 'left:' + ((sq & 7) * 12.5) + '%;top:' + ((sq >> 3) * 12.5) + '%'; }
+
+function renderSquares() {
+  var s = G.s, last = G.mv.length ? G.mv[G.mv.length - 1] : null, i, cls, r;
+  var targets = {}, chk = -1;
+  if (G.sel >= 0) {
+    for (i = 0; i < G.legal.length; i++) if (G.legal[i].f === G.sel) targets[G.legal[i].to] = G.legal[i].x ? 'cp' : 'mv';
+  }
+  if (inCheck(s.b, s.t)) chk = kingSq(s.b, s.t);
+  for (i = 0; i < 64; i++) {
+    r = i >> 3;
+    cls = 'sq ' + (((r + (i & 7)) & 1) ? 'd' : 'l');
+    if (last && (last.f === i || last.to === i)) cls += ' last';
+    if (i === G.sel) cls += ' sel';
+    if (i === chk) cls += ' chk';
+    if (targets[i]) cls += ' ' + targets[i];
+    if (sqEls[i].className !== cls) sqEls[i].className = cls;
+  }
+}
+
+function renderPieces(anim) {
+  var h = '', i, last = G.mv.length ? G.mv[G.mv.length - 1] : null, el, kids;
+  for (i = 0; i < 64; i++) {
+    if (G.s.b[i]) h += glyph(G.s.b[i], 'pc', ' data-at="' + i + '" style="' + pos(i) + '"');
+  }
+  pcs.innerHTML = h;
+  if (!anim || !last) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  kids = pcs.children;
+  for (i = 0; i < kids.length; i++) {
+    if (kids[i].getAttribute('data-at') === String(last.to)) { el = kids[i]; break; }
+  }
+  if (!el) return;
+  el.style.left = ((last.f & 7) * 12.5) + '%';
+  el.style.top = ((last.f >> 3) * 12.5) + '%';
+  void el.offsetWidth;
+  el.className += ' go';
+  el.style.left = ((last.to & 7) * 12.5) + '%';
+  el.style.top = ((last.to >> 3) * 12.5) + '%';
+}
+
+function capsHTML(list) {
+  var h = '', i;
+  list.sort(function (a, b) { return VAL[b.toLowerCase()] - VAL[a.toLowerCase()]; });
+  for (i = 0; i < list.length; i++) h += glyph(list[i], 'mini');
+  return h;
+}
+
+function renderSide() {
+  var s = G.s, chk = inCheck(s.b, s.t), t, a = [], b = [], i, x;
+  if (G.over) t = G.over === 'mate' ? 'Schachmatt! Spiel vorbei.' : G.over === 'stale' ? 'Patt! Unentschieden.' : 'Unentschieden.';
+  else if (G.mode === 'cpu') t = s.t === 'w' ? (chk ? 'Schach! Rette deinen König.' : 'Du bist dran.') : 'Der Roboter überlegt …';
+  else t = (s.t === 'w' ? 'Weiß' : 'Schwarz') + ' ist dran.' + (chk ? ' Schach!' : '');
+  $('statT').innerHTML = t;
+  if (G.mode === 'cpu' && s.t === 'b' && !G.over) { $('dot').className = 'bot'; $('dot').innerHTML = robot(G.lvl); }
+  else { $('dot').className = 'dot ' + s.t; $('dot').innerHTML = ''; }
+
+  var tip = G.msg;
+  if (!tip && !G.over) {
+    if (G.mode === 'cpu' && s.t === 'w') tip = 'Tippe eine weiße Figur an.';
+    else if (G.mode === 'two') tip = 'Tippe eine ' + (s.t === 'w' ? 'weiße' : 'schwarze') + ' Figur an.';
+  }
+  $('tip').innerHTML = tip || '';
+
+  for (i = 0; i < G.mv.length; i++) {
+    x = G.mv[i].x;
+    if (x) { if (side(x) === 'b') a.push(x); else b.push(x); }
+  }
+  $('lA').innerHTML = G.mode === 'cpu' ? 'Du hast gefangen:' : 'Weiß hat gefangen:';
+  $('lB').innerHTML = G.mode === 'cpu' ? '<span class="bot">' + robot(G.lvl) + '</span>hat gefangen:' : 'Schwarz hat gefangen:';
+  $('cA').innerHTML = capsHTML(a);
+  $('cB').innerHTML = capsHTML(b);
+  $('modeL').innerHTML = G.mode === 'cpu' ? '<span class="bot">' + robot(G.lvl) + '</span><span class="st">' + stars(G.lvl) + '</span> ' + LVL[G.lvl] : 'Zu zweit';
+  $('bUndo').disabled = !G.mv.length;
+}
+
+function render(anim) { renderSquares(); renderPieces(anim); renderSide(); }
+
+function applyMove(m) {
+  G.hist.push(G.s);
+  G.mv.push(m);
+  G.s = make(G.s, m);
+  G.keys.push(posKey(G.s));
+}
+
+function popMove() {
+  G.s = G.hist.pop();
+  G.mv.pop();
+  G.keys.pop();
+}
+
+function checkEnd() {
+  var s = G.s, i, n = 0, k;
+  G.over = '';
+  if (!G.legal.length) G.over = inCheck(s.b, s.t) ? 'mate' : 'stale';
+  else if (lowMaterial(s.b)) G.over = 'mat';
+  else if (s.h >= 100) G.over = 'fifty';
+  else {
+    k = G.keys[G.keys.length - 1];
+    for (i = 0; i < G.keys.length; i++) if (G.keys[i] === k) n++;
+    if (n >= 3) G.over = 'rep';
+  }
+}
+
+function moveMessage(m, byCpu) {
+  var parts = [], t;
+  if (m.fl === 'ck' || m.fl === 'cq') parts.push('Rochade! König und Turm haben die Plätze getauscht.');
+  if (m.fl === 'ep') parts.push('Schlagen im Vorbeigehen! Ein besonderer Bauern-Trick.');
+  else if (m.x) {
+    t = m.x.toLowerCase();
+    if (G.mode === 'cpu') parts.push(byCpu ? 'Oh! Der Roboter hat ' + DEIN[t] + ' geschlagen.' : 'Toll! Du hast ' + EIN[t] + ' geschlagen.');
+    else parts.push((isW(m.p) ? 'Weiß' : 'Schwarz') + ' hat ' + EIN[t] + ' geschlagen.');
+  }
+  if (m.pr) parts.push(byCpu ? 'Ein Bauer vom Roboter ist jetzt eine Dame.' : 'Der Bauer ist ganz hinten angekommen und wird zur Dame!');
+  return parts.join(' ');
+}
+
+function save() {
+  var mv = [], i;
+  for (i = 0; i < G.mv.length; i++) mv.push([G.mv[i].f, G.mv[i].to]);
+  try { window.localStorage.setItem(KEY, JSON.stringify({ mode: G.mode, lvl: G.lvl, mv: mv })); } catch (e) {}
+}
+
+function load() {
+  var d, i, j, ms, ok;
+  try { d = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { d = null; }
+  if (!d || !d.mv) return false;
+  G.mode = d.mode === 'two' ? 'two' : 'cpu';
+  G.lvl = (d.lvl === 2 || d.lvl === 3) ? d.lvl : 1;
+  reset();
+  for (i = 0; i < d.mv.length; i++) {
+    ms = legal(G.s, false, false); ok = null;
+    for (j = 0; j < ms.length; j++) if (ms[j].f === d.mv[i][0] && ms[j].to === d.mv[i][1]) { ok = ms[j]; break; }
+    if (!ok) break;
+    applyMove(ok);
+  }
+  G.legal = legal(G.s, false, false);
+  checkEnd();
+  return true;
+}
+
+function reset() {
+  G.think++;
+  G.s = startState();
+  G.hist = []; G.mv = []; G.keys = [posKey(G.s)];
+  G.over = ''; G.sel = -1; G.msg = '';
+  G.legal = legal(G.s, false, false);
+}
+
+function newGame(mode, lvl) {
+  G.mode = mode; G.lvl = lvl;
+  reset();
+  closeOv();
+  render(false);
+  save();
+}
+
+function doMove(m, byCpu) {
+  applyMove(m);
+  G.sel = -1;
+  G.legal = legal(G.s, false, false);
+  checkEnd();
+  G.msg = moveMessage(m, byCpu);
+  render(true);
+  save();
+  if (G.over) { var id = G.think; setTimeout(function () { if (id === G.think && G.over) showEnd(); }, 700); }
+  else if (G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
+}
+
+function cpuTurn() {
+  var id = ++G.think;
+  setTimeout(function () {
+    if (id !== G.think) return;
+    var m = pickMove(G.s, G.lvl);
+    if (id !== G.think || !m) return;
+    doMove(m, true);
+  }, 550);
+}
+
+function onSquare(sq) {
+  var s = G.s, p = s.b[sq], i, n = 0, chk;
+  if (G.over) return;
+  if (G.mode === 'cpu' && s.t !== 'w') return;
+  if (G.sel >= 0) {
+    for (i = 0; i < G.legal.length; i++) {
+      if (G.legal[i].f === G.sel && G.legal[i].to === sq) { doMove(G.legal[i], false); return; }
+    }
+    if (sq === G.sel) { G.sel = -1; G.msg = ''; render(false); return; }
+    if (!p || side(p) !== s.t) {
+      G.msg = 'Da darf diese Figur nicht hin. Die Punkte zeigen dir, wohin sie darf.';
+      renderSide();
+      return;
+    }
+  }
+  if (p && side(p) === s.t) {
+    G.sel = sq;
+    for (i = 0; i < G.legal.length; i++) if (G.legal[i].f === sq) n++;
+    chk = inCheck(s.b, s.t);
+    G.msg = n ? HOW[p.toLowerCase()] : 'Diese Figur kann gerade nicht ziehen.' + (chk ? ' Zuerst muss dein König aus dem Schach.' : ' Probier eine andere.');
+    render(false);
+    return;
+  }
+  G.sel = -1;
+  if (p && G.mode === 'cpu') G.msg = 'Die schwarzen Figuren gehören dem Roboter. Du spielst mit Weiß.';
+  else if (p) G.msg = (s.t === 'w' ? 'Weiß' : 'Schwarz') + ' ist gerade dran.';
+  else G.msg = '';
+  render(false);
+}
+
+function undo() {
+  if (!G.mv.length) return;
+  G.think++;
+  popMove();
+  if (G.mode === 'cpu' && G.s.t === 'b' && G.mv.length) popMove();
+  G.sel = -1;
+  G.legal = legal(G.s, false, false);
+  checkEnd();
+  G.msg = 'Zug zurückgenommen. Versuch es nochmal!';
+  closeOv();
+  render(false);
+  save();
+  if (!G.over && G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
+}
+
+function showEnd() {
+  var t = '', p = '', pic = '', win;
+  if (G.over === 'mate') {
+    win = G.s.t === 'w' ? 'b' : 'w';
+    t = 'Schachmatt!';
+    if (G.mode === 'cpu') p = win === 'w' ? 'Du hast gewonnen. Super gespielt!' : 'Diesmal hat der Roboter gewonnen. Probier es gleich nochmal!';
+    else p = (win === 'w' ? 'Weiß' : 'Schwarz') + ' gewinnt. Super gespielt!';
+    pic = glyph(win === 'w' ? 'K' : 'k', 'mini');
+  } else {
+    pic = glyph('K', 'mini') + glyph('k', 'mini');
+    if (G.over === 'stale') { t = 'Patt!'; p = 'Wer dran ist, kann nicht mehr ziehen, steht aber nicht im Schach. Das Spiel ist unentschieden.'; }
+    else if (G.over === 'mat') { t = 'Unentschieden'; p = 'Mit diesen Figuren kann keiner mehr Schachmatt setzen.'; }
+    else if (G.over === 'fifty') { t = 'Unentschieden'; p = '50 Züge lang wurde nichts geschlagen und kein Bauer bewegt.'; }
+    else { t = 'Unentschieden'; p = 'Die gleiche Stellung gab es jetzt dreimal.'; }
+  }
+  $('ePic').innerHTML = pic;
+  $('eT').innerHTML = t;
+  $('eP').innerHTML = p;
+  $('end').className = 'ov on';
+}
+
+function openMenu(first) {
+  $('mClose').style.display = first ? 'none' : '';
+  $('menu').className = 'ov on';
+}
+function closeOv() { $('menu').className = 'ov'; $('end').className = 'ov'; }
+
+function layout() {
+  var W = window.innerWidth || document.documentElement.clientWidth;
+  var H = window.innerHeight || document.documentElement.clientHeight;
+  var wide = W > H * 1.1 && W >= 640, size, sideW, inner, sq;
+  if (wide) {
+    sideW = Math.min(340, Math.max(240, Math.floor(W * 0.3)));
+    size = Math.min(H - 56 - 44, W - sideW - 70);
+    app.className = 'wide';
+  } else {
+    size = Math.min(W - 24, Math.max(H - 56 - 260, 300), 760);
+    sideW = Math.max(Math.min(size, 560), Math.min(W - 24, 300));
+    app.className = 'tall';
+  }
+  if (size < 200) size = 200;
+  side$.style.width = sideW + 'px';
+  inner = size - 20;
+  sq = Math.floor(inner / 8);
+  board.style.width = board.style.height = (sq * 8) + 'px';
+  board.style.fontSize = sq + 'px';
+  board.className = sq < 46 ? 'small' : '';
+}
+
+/* Ereignisse */
+board.addEventListener('click', function (e) {
+  var el = e.target;
+  while (el && el !== board && !el.getAttribute('data-sq')) el = el.parentNode;
+  if (!el || el === board) return;
+  onSquare(parseInt(el.getAttribute('data-sq'), 10));
+}, false);
+$('bUndo').addEventListener('click', undo, false);
+$('bNew').addEventListener('click', function () { openMenu(false); }, false);
+$('mClose').addEventListener('click', closeOv, false);
+$('eLook').addEventListener('click', closeOv, false);
+$('eAgain').addEventListener('click', function () { newGame(G.mode, G.lvl); }, false);
+buildTiles();
+var goBtns = document.querySelectorAll('[data-go]'), gi;
+for (gi = 0; gi < goBtns.length; gi++) {
+  goBtns[gi].addEventListener('click', function () {
+    var g = this.getAttribute('data-go');
+    if (g === 'two') newGame('two', G.lvl);
+    else newGame('cpu', parseInt(g.charAt(3), 10));
+  }, false);
+}
+var resizeT = 0;
+window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(layout, 80); }, false);
+window.addEventListener('orientationchange', function () { setTimeout(layout, 250); }, false);
+
+/* Schrift nachladen, ohne das Spiel aufzuhalten */
+try {
+  var fl = document.createElement('link');
+  fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap';
+  document.getElementsByTagName('head')[0].appendChild(fl);
+} catch (e) {}
+
+/* Start */
+buildBoard();
+layout();
+var hadGame = load();
+if (!hadGame) reset();
+render(false);
+if (!hadGame) openMenu(true);
+else if (G.over) showEnd();
+else if (G.mode === 'cpu' && G.s.t === 'b') cpuTurn();
+
+if (typeof window !== 'undefined') window.__schach = { G: G, onSquare: onSquare, pickMove: pickMove };
+})();
+</script>
+</body>
+</html>
